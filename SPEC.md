@@ -38,7 +38,7 @@
 ## 4. 단축기
 
 - 파일: `src/shortener.py`, 클래스 `Shortener(table_factory=HashTable)`
-- 테이블 두 개: URL→코드, 코드→URL. 둘 다 2절의 해시 테이블
+- 테이블 두 개: URL→코드, 코드→URL. 둘 다 3절의 해시 테이블
 - `shorten(url) -> code`
   - 코드는 **일련번호**(1부터)를 base62로 바꾼 것: 첫 URL은 `"1"`, 다음은 `"2"`, …, 62번째는 `"10"`.
     URL의 해시값으로 코드를 만들지 않는다 (서로 다른 URL이 같은 코드를 받을 수 있으므로)
