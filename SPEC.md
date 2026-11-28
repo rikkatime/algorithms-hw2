@@ -35,6 +35,14 @@
   실패 탐색은 그 칸 리스트의 길이(빈 칸이면 0)
 - `src/` 안에서 `dict`, `set`, 내장 `hash()`를 쓰지 않는다 (내장 `hash()`는 실행할 때마다 문자열 해시값이 바뀐다)
 
+### 선형 탐지 테이블 (과제)
+- 파일과 클래스: src/linear_probing.py, LinearProbingHashTable(capacity=11, max_load=0.75)(HashTable과 같은 연산)
+- 충돌 처리: 자기 칸이 차 있으면 다음 칸(h+1)을 보고, 끝 칸 다음은 0번 칸
+- 크기 늘리기: 적재율이 0.75를 넘으면 2M + 1 이상인 가장 작은 소수로 늘림
+- 가득 찼을 때: max_load=None이면 새 키를 넣을 때 TableFullError. 이미 있는 키의 값 바꾸기는 됨
+- 삭제: 묘비 없이 뒤로 당기기(backward shift)
+- 탐색 비용: 들여다본 칸 수. 실패 탐색은 마지막 빈 칸까지 셈. 가득 찬 테이블의 실패는 M
+
 ## 4. 단축기
 
 - 파일: `src/shortener.py`, 클래스 `Shortener(table_factory=HashTable)`
